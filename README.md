@@ -49,3 +49,61 @@ Replace the placeholder with your repository URL. Before pushing, verify that
 actual branch name if it is not `main`. Submit your repository URL and the
 output of `git rev-parse HEAD` in Blackboard, alongside the required files and
 execution evidence. Blackboard remains the official submission location.
+
+
+## USILang Extension: twice(expr)
+
+### Feature Description
+
+I added a new feature called `twice(expr)` to USILang. This feature evaluates an arithmetic expression and multiplies its result by 2.
+
+### Syntax
+
+`twice(expression)`
+
+### Example
+
+```text
+let x = twice(3 + 4);
+```
+
+Expected result: `x = 14`
+
+The expression `3 + 4` is evaluated first, producing 7. Then `twice()` multiplies that result by 2, producing 14.
+
+### Modified Files
+
+- `usilang.bnf`: Added the grammar rule for `twice(expr)`.
+- `lexer.py`: Added recognition of the TWICE token.
+- `parser.py`: Added the Twice AST node and parsing logic.
+- `symtable.py`: Added name checking for expressions inside twice().
+- `parameters.py`: Added evaluation of the Twice node.
+
+### Extension Tests
+
+The file `test_extended_parser.py` contains three positive tests and two negative tests.
+
+Positive tests:
+1. `twice(5)` → 10
+2. `twice(3 + 4)` → 14
+3. `twice(twice(2))` → 8
+
+Negative tests:
+1. `twice()` → ParseError
+2. `twice(3 + 4;` → ParseError
+
+### Run the Tests
+
+```bash
+python test_extended_parser.py
+```
+
+Test results:
+
+```text
+Ran 5 tests in 0.001s
+
+OK
+```
+
+All five extension tests passed.

@@ -51,6 +51,12 @@ class Variable:
     line: int
 
 
+@dataclass
+class Twice:
+    expr: object
+    line: int
+
+
 class ParseError(Exception):
     pass
 
@@ -94,8 +100,15 @@ def parse_factor(state: _ParserState):
         state.expect("RPAREN")
         return node
 
+    if tok.type == "TWICE":
+        state.advance()
+        state.expect("LPAREN")
+        expr = parse_expr(state)
+        state.expect("RPAREN")
+        return Twice(expr, tok.line)
+
     raise ParseError(
-        f"Line {tok.line}: expected NUMBER, IDENT, or LPAREN, "
+        f"Line {tok.line}: expected NUMBER, IDENT, TWICE, or LPAREN, "
         f"found {tok.type} ({tok.lexeme!r})."
     )
 

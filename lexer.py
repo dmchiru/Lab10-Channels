@@ -65,8 +65,8 @@ def tokenize(source: str) -> List[Token]:
             pass
         elif kind == "MISMATCH":
             raise LexError(f"Unexpected char {lexeme!r} at line {line}")
-        elif kind == "IDENT" and lexeme == "let":
-            tokens.append(Token("LET", lexeme, line))
+        elif kind == "IDENT" and lexeme in ("let", "twice"):
+            tokens.append(Token(lexeme.upper(), lexeme, line))
         else:
             tokens.append(Token(kind, lexeme, line))
 

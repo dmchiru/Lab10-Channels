@@ -20,7 +20,8 @@ this instead of just copying a plain value.
 
 from typing import Any, List, Tuple
 
-from parser import BinOp, Number, Variable
+from parser import BinOp, Number, Variable, Twice
+
 from symtable import Environment
 
 
@@ -47,9 +48,14 @@ def evaluate(node, env: Environment):
     """Given: evaluate a PA3 expression AST node against `env` (Cells are transparently dereferenced)."""
     if isinstance(node, Number):
         return node.value
+    
+    if isinstance(node, Twice):
+        return 2 * evaluate(node.expr, env)
+    
     if isinstance(node, Variable):
         val = env.resolve(node.name)
         return val.value if isinstance(val, Cell) else val
+    
     if isinstance(node, BinOp):
         if node.op == "neg":
             return -evaluate(node.left, env)

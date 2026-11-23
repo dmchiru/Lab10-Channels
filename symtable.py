@@ -7,7 +7,7 @@ PA_04_The_USILang_Symbol_Table.md, Part B, for the full requirements.
 
 from typing import Optional
 
-from parser import Assignment, BinOp, Declaration, Number, Program, Variable
+from parser import Assignment, BinOp, Declaration, Number, Program, Variable, Twice
 
 
 class SemanticError(Exception):
@@ -81,6 +81,11 @@ def check_program(ast: Program) -> Environment:
             check_expr(expr.left)
             check_expr(expr.right)
             return
+
+        if isinstance(expr, Twice):
+            check_expr(expr.expr)
+            return
+        
 
     for stmt in ast.statements:
         if isinstance(stmt, Declaration):
