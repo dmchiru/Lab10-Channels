@@ -135,6 +135,15 @@ class Closure:
         values, wrapped in a Cell), then evaluate declaration.body in
         that new environment and return the result.
         """
+
+        expected = len(self.declaration.params)
+
+        if len(args) != expected:
+            raise TypeError(
+                f"Wrong arity: expected {expected} arguments, "
+                f"got {len(args)}"
+            )
+        
         callee_env = Environment(parent=self.defining_env)
 
         for name, value in zip(self.declaration.params, args):
